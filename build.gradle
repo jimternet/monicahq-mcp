@@ -1,6 +1,6 @@
 plugins {
 	id 'java'
-	id 'org.springframework.boot' version '4.0.3'
+	id 'org.springframework.boot' version '4.0.10'
 	id 'io.spring.dependency-management' version '1.1.7'
 }
 
@@ -18,19 +18,12 @@ repositories {
 	mavenCentral()
 }
 
-// Security patch version overrides for vulnerable dependencies
-// See: https://github.com/jimternet/monicahq-mcp/security/dependabot
+// Version overrides for dependencies that Spring Boot does not manage.
+// Netty, Logback, Commons Lang and AssertJ used to be pinned here; they are now
+// left to the Spring Boot BOM so that a Boot upgrade picks up their security fixes.
 ext {
-	// Netty - Spring Boot 4.0.3 requires Netty 4.2.x (MultiThreadIoEventLoopGroup added in 4.2)
-	set('nettyVersion', '4.2.10.Final')
-	// Logback - fixes arbitrary code execution vulnerability (CVE-2026-1225)
-	set('logbackVersion', '1.5.25')
-	// Commons Lang - fixes DoS via uncontrolled recursion
-	set('commonsLang3Version', '3.18.0')
-	// Rhino - fixes DoS vulnerability in toFixed()
+	// Rhino (transitive, test scope via the OpenAPI tooling) - fixes DoS in toFixed()
 	set('rhinoVersion', '1.7.14.1')
-	// AssertJ - fixes XML External Entity (XXE) vulnerability (CVE-2026-24400)
-	set('assertjVersion', '3.27.7')
 }
 
 // Specify main class for Spring Boot
@@ -38,41 +31,9 @@ springBoot {
 	mainClass = 'com.monicahq.mcp.MonicaHqMcpApplication'
 }
 
-// Override vulnerable transitive dependency versions with security-patched versions
-// Uses Spring Dependency Management plugin to enforce these versions across all configurations
 dependencyManagement {
 	dependencies {
-		// Netty - override all modules to patched version (fixes CRLF injection, DoS)
-		dependencySet(group: 'io.netty', version: nettyVersion) {
-			entry 'netty-buffer'
-			entry 'netty-codec'
-			entry 'netty-codec-http'
-			entry 'netty-codec-http2'
-			entry 'netty-codec-http3'
-			entry 'netty-common'
-			entry 'netty-handler'
-			entry 'netty-handler-proxy'
-			entry 'netty-resolver'
-			entry 'netty-resolver-dns'
-			entry 'netty-transport'
-			entry 'netty-transport-native-epoll'
-			entry 'netty-transport-native-unix-common'
-		}
-
-		// Logback - override core logging modules (fixes arbitrary code execution)
-		dependencySet(group: 'ch.qos.logback', version: logbackVersion) {
-			entry 'logback-core'
-			entry 'logback-classic'
-		}
-
-		// Commons Lang - override to patched version (fixes DoS via uncontrolled recursion)
-		dependency "org.apache.commons:commons-lang3:${commonsLang3Version}"
-
-		// Rhino - override to patched version (fixes DoS in toFixed())
 		dependency "org.mozilla:rhino:${rhinoVersion}"
-
-		// AssertJ - override to patched version (fixes XXE vulnerability)
-		dependency "org.assertj:assertj-core:${assertjVersion}"
 	}
 }
 
@@ -84,13 +45,13 @@ dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-actuator'
 	
 	// Resilience & Mapping
-	implementation 'io.github.resilience4j:resilience4j-spring-boot3:2.3.0'
+	implementation 'io.github.resilience4j:resilience4j-spring-boot4:2.4.0'
 	implementation 'org.mapstruct:mapstruct:1.6.3'
 	implementation 'org.projectlombok:lombok'
 
 	// OpenAPI Documentation (WebFlux variant - CRITICAL for Spring WebFlux)
 	// Note: springdoc 3.x requires Spring Boot 4.x
-	implementation 'org.springdoc:springdoc-openapi-starter-webflux-ui:3.0.1'
+	implementation 'org.springdoc:springdoc-openapi-starter-webflux-ui:3.0.2'
 
 	// Testing
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
@@ -99,7 +60,7 @@ dependencies {
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 
 	// OpenAPI Validation
-	testImplementation 'org.openapitools.openapidiff:openapi-diff-core:2.1.6'
+	testImplementation 'org.openapitools.openapidiff:openapi-diff-core:2.1.7'
 	testImplementation 'io.swagger.parser.v3:swagger-parser:2.1.39'
 	
 	// Annotation Processors
