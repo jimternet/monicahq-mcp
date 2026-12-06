@@ -92,7 +92,7 @@ killall Claude && open /Applications/Claude.app
   "command": "/usr/bin/java",
   "args": [
     "-jar",
-    "/Users/username/monicahq_mcp/build/libs/monica-hq-mcp-0.1.0.jar"
+    "/Users/username/monicahq_mcp/build/libs/monicahqmcp.jar"
   ]
 }
 

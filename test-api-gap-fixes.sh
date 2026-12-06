@@ -58,7 +58,7 @@ test_operation() {
     
     # Run test (capture both stdout and stderr, allow failures)
     local result
-    if result=$(echo "$request" | java -jar build/libs/monicahqmcp-0.1.0.jar 2>&1); then
+    if result=$(echo "$request" | java -jar build/libs/monicahqmcp.jar 2>&1); then
         echo "✅ PASSED: $description"
         echo "   Response received (truncated): $(echo "$result" | head -c 100)..."
     else

@@ -52,7 +52,7 @@ public class McpDebugConfiguration {
         }
         
         // Record basic server info
-        debugInfoProvider.recordMetric("server_version", "0.1.0");
+        debugInfoProvider.recordMetric("server_version", ServerVersion.get());
         debugInfoProvider.recordMetric("protocol_version", "2024-11-05");
         
         // Check environment configuration
@@ -235,7 +235,7 @@ public class McpDebugConfiguration {
             Map<String, Object> summary = new java.util.HashMap<>();
             
             summary.put("debug_mode", DEBUG_MODE);
-            summary.put("server_version", "0.1.0");
+            summary.put("server_version", ServerVersion.get());
             summary.put("protocol_version", "2024-11-05");
             summary.put("spring_profiles", environment.getActiveProfiles());
             

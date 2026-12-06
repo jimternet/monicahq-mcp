@@ -25,7 +25,7 @@ EOF
 echo "📡 Starting MCP server and sending gift creation request..."
 
 # Run MCP server with input
-java -jar build/libs/monicahqmcp-0.1.0.jar < /tmp/mcp_gift_session.json > /tmp/mcp_gift_output.log 2>&1 &
+java -jar build/libs/monicahqmcp.jar < /tmp/mcp_gift_session.json > /tmp/mcp_gift_output.log 2>&1 &
 MCP_PID=$!
 
 # Wait for processing

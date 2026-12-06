@@ -100,7 +100,7 @@ Add the following configuration (replace paths and credentials):
       "command": "/usr/bin/java",
       "args": [
         "-jar",
-        "/full/path/to/monicahq_mcp/build/libs/monica-hq-mcp-0.1.0.jar"
+        "/full/path/to/monicahq_mcp/build/libs/monicahqmcp.jar"
       ],
       "env": {
         "MONICA_API_URL": "https://your-monica-instance.com",

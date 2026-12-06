@@ -64,7 +64,7 @@ if [ -f "mcp-config.json" ]; then
       "command": "java",
       "args": [
         "-jar",
-        "build/libs/monicahq-mcp-0.1.0.jar"
+        "build/libs/monicahqmcp.jar"
       ],
       "env": {
         "MONICA_API_URL": "${MONICA_API_URL}",

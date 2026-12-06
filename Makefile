@@ -146,8 +146,8 @@ status: ## Show development environment status
 	@docker-compose -f docker-compose.dev.yml ps 2>/dev/null || echo "  ❌ Development stack not running (use 'make dev-up')"
 	@echo ""
 	@echo "🏗️ Build Status:"
-	@if [ -f "build/libs/monicahqmcp-0.1.0.jar" ]; then \
-		echo "  ✅ JAR file exists: build/libs/monicahqmcp-0.1.0.jar"; \
+	@if [ -f "build/libs/monicahqmcp.jar" ]; then \
+		echo "  ✅ JAR file exists: build/libs/monicahqmcp.jar"; \
 	else \
 		echo "  ❌ JAR file missing (use 'make build')"; \
 	fi

@@ -39,7 +39,7 @@ echo "⚡ Phase 3: Execute MCP Server Protocol"
     echo ""
     cat /tmp/mcp_create_activity.json
     echo ""
-) | java -jar build/libs/monicahqmcp-0.1.0.jar > /tmp/mcp_full_response.log 2>&1 &
+) | java -jar build/libs/monicahqmcp.jar > /tmp/mcp_full_response.log 2>&1 &
 
 MCP_PID=$!
 sleep 8  # Give time for both requests to process

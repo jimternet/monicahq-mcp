@@ -61,11 +61,11 @@ check_environment() {
 }
 
 check_build() {
-    if [ ! -f "build/libs/monicahqmcp-0.1.0.jar" ]; then
+    if [ ! -f "build/libs/monicahqmcp.jar" ]; then
         info "Building JAR file..."
         ./gradlew build --quiet
     fi
-    [ -f "build/libs/monicahqmcp-0.1.0.jar" ]
+    [ -f "build/libs/monicahqmcp.jar" ]
 }
 
 check_docker() {
@@ -118,7 +118,7 @@ test_mcp_stdio_basic() {
     
     # Test basic MCP protocol communication
     local response=$(echo '{"jsonrpc":"2.0","method":"tools/list","id":1}' | \
-        timeout 10s java -jar build/libs/monicahqmcp-0.1.0.jar --stdio 2>/dev/null | \
+        timeout 10s java -jar build/libs/monicahqmcp.jar --stdio 2>/dev/null | \
         head -1)
     
     # Check if response contains expected JSON-RPC structure
@@ -132,7 +132,7 @@ test_stdout_cleanliness() {
     
     # Critical: STDOUT must contain ONLY JSON-RPC responses
     local full_output=$(echo '{"jsonrpc":"2.0","method":"tools/list","id":1}' | \
-        timeout 10s java -jar build/libs/monicahqmcp-0.1.0.jar --stdio 2>/dev/null)
+        timeout 10s java -jar build/libs/monicahqmcp.jar --stdio 2>/dev/null)
     
     # Count lines - should be exactly 1 (JSON response only)
     local line_count=$(echo "$full_output" | wc -l)
@@ -152,7 +152,7 @@ test_mcp_initialize() {
     
     local init_request='{"jsonrpc":"2.0","method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"test-client","version":"1.0.0"}},"id":1}'
     local response=$(echo "$init_request" | \
-        timeout 10s java -jar build/libs/monicahqmcp-0.1.0.jar --stdio 2>/dev/null | \
+        timeout 10s java -jar build/libs/monicahqmcp.jar --stdio 2>/dev/null | \
         head -1)
     
     echo "$response" | jq -e '.result.protocolVersion and .result.serverInfo and .result.capabilities' >/dev/null 2>&1
@@ -164,7 +164,7 @@ test_mcp_tool_listing() {
     fi
     
     local response=$(echo '{"jsonrpc":"2.0","method":"tools/list","id":1}' | \
-        timeout 10s java -jar build/libs/monicahqmcp-0.1.0.jar --stdio 2>/dev/null | \
+        timeout 10s java -jar build/libs/monicahqmcp.jar --stdio 2>/dev/null | \
         head -1)
     
     # Check for expected tool count (50 operations)
@@ -179,7 +179,7 @@ test_mcp_error_handling() {
     
     # Test invalid JSON-RPC request
     local response=$(echo '{"method":"invalid","id":1}' | \
-        timeout 10s java -jar build/libs/monicahqmcp-0.1.0.jar --stdio 2>/dev/null | \
+        timeout 10s java -jar build/libs/monicahqmcp.jar --stdio 2>/dev/null | \
         head -1)
     
     echo "$response" | jq -e 'has("error") and .error.code' >/dev/null 2>&1
@@ -262,8 +262,8 @@ test_docker_build() {
 }
 
 test_jar_execution() {
-    timeout 5s java -jar build/libs/monicahqmcp-0.1.0.jar --help >/dev/null 2>&1 || \
-    timeout 5s java -jar build/libs/monicahqmcp-0.1.0.jar --stdio </dev/null >/dev/null 2>&1
+    timeout 5s java -jar build/libs/monicahqmcp.jar --help >/dev/null 2>&1 || \
+    timeout 5s java -jar build/libs/monicahqmcp.jar --stdio </dev/null >/dev/null 2>&1
 }
 
 test_health_endpoints() {

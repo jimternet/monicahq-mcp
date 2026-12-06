@@ -30,7 +30,7 @@ fi
 echo "✅ Monica instance is running"
 
 # Check if MCP server JAR exists
-if [ ! -f "build/libs/monicahqmcp-0.1.0.jar" ]; then
+if [ ! -f "build/libs/monicahqmcp.jar" ]; then
     echo "❌ MCP server JAR not found. Run: ./gradlew build"
     exit 1
 fi
@@ -40,7 +40,7 @@ echo ""
 echo "🚀 Starting MCP server in background..."
 
 # Start MCP server in background
-java -jar build/libs/monicahqmcp-0.1.0.jar &
+java -jar build/libs/monicahqmcp.jar &
 MCP_PID=$!
 echo "📡 MCP server started with PID: $MCP_PID"
 

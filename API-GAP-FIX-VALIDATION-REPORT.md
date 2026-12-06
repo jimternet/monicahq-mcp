@@ -3,7 +3,7 @@
 
 **Date**: September 24, 2025  
 **Monica Instance**: Docker Compose (localhost:8081)  
-**MCP Server Version**: monicahqmcp-0.1.0.jar  
+**MCP Server Version**: monicahqmcp.jar  
 **Total Operations Tested**: 14 new API gap fix operations  
 
 ---

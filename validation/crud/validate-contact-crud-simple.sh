@@ -50,7 +50,7 @@ mkfifo "$RESPONSE_PIPE"
 log_info "Starting MCP server with STDIO communication..."
 MONICA_API_URL="http://localhost:8081/api" \
 MONICA_API_TOKEN="$MONICA_API_TOKEN" \
-java -jar build/libs/monicahqmcp-0.1.0.jar < "$REQUEST_PIPE" > "$RESPONSE_PIPE" &
+java -jar build/libs/monicahqmcp.jar < "$REQUEST_PIPE" > "$RESPONSE_PIPE" &
 MCP_SERVER_PID=$!
 
 # Function to cleanup

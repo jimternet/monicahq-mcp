@@ -14,7 +14,7 @@ echo "Testing tools/list request..."
 RESPONSE=$(echo '{"jsonrpc":"2.0","method":"tools/list","id":1}' | \
     MONICA_API_URL="http://localhost:8081/api" \
     MONICA_API_TOKEN="$MONICA_API_TOKEN" \
-    java -jar build/libs/monicahqmcp-0.1.0.jar 2>/dev/null)
+    java -jar build/libs/monicahqmcp.jar 2>/dev/null)
 
 echo "Response received:"
 echo "$RESPONSE"
@@ -29,7 +29,7 @@ if echo "$RESPONSE" | jq -e '.result.tools' > /dev/null 2>&1; then
     GENDER_RESPONSE=$(echo '{"jsonrpc":"2.0","method":"tools/call","params":{"name":"gender_list","arguments":{}},"id":1}' | \
         MONICA_API_URL="http://localhost:8081/api" \
         MONICA_API_TOKEN="$MONICA_API_TOKEN" \
-        java -jar build/libs/monicahqmcp-0.1.0.jar 2>/dev/null)
+        java -jar build/libs/monicahqmcp.jar 2>/dev/null)
     
     echo "Gender discovery response:"
     echo "$GENDER_RESPONSE"

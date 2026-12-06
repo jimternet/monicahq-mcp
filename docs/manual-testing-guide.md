@@ -178,7 +178,7 @@ export MONICA_API_TOKEN="your-api-token-here"
 ./gradlew build
 
 # Test server startup
-java -jar build/libs/monicahqmcp-0.1.0.jar --version
+java -jar build/libs/monicahqmcp.jar --version
 ```
 
 ---

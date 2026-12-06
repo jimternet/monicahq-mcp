@@ -12,7 +12,7 @@ if [ -z "$MONICA_API_URL" ] || [ -z "$MONICA_API_TOKEN" ]; then
     exit 1
 fi
 
-JAR="build/libs/monicahqmcp-0.1.0.jar"
+JAR="build/libs/monicahqmcp.jar"
 
 echo "Testing MCP Operations - Correct Parameter Formats"
 echo "=================================================="

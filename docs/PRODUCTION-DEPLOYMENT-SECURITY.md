@@ -65,7 +65,7 @@ logging:
 ```bash
 # Ensure no DEBUG logs in production
 ./gradlew bootJar
-java -jar build/libs/monicahqmcp-0.1.0.jar --spring.profiles.active=production 2>&1 | grep -i "DEBUG" && echo "FAIL" || echo "PASS"
+java -jar build/libs/monicahqmcp.jar --spring.profiles.active=production 2>&1 | grep -i "DEBUG" && echo "FAIL" || echo "PASS"
 ```
 
 ---

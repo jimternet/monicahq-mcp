@@ -48,7 +48,7 @@ if ! command -v java >/dev/null 2>&1; then
 fi
 
 # Check if project is built
-if [ ! -f "build/libs/monicahqmcp-0.1.0.jar" ]; then
+if [ ! -f "build/libs/monicahqmcp.jar" ]; then
     info "Building MonicaHQ MCP Server..."
     ./gradlew build
 fi
@@ -89,7 +89,7 @@ alias mcp-build='./gradlew build'
 alias mcp-run='./run-mcp-server.sh'
 
 # MCP Inspector shortcuts
-alias mcp-inspect-jar='mcp-inspector java -jar build/libs/monicahqmcp-0.1.0.jar --stdio'
+alias mcp-inspect-jar='mcp-inspector java -jar build/libs/monicahqmcp.jar --stdio'
 alias mcp-inspect-docker='mcp-inspector docker run --rm -i -e MONICA_API_URL -e MONICA_API_TOKEN monicahq-mcp'
 
 # Development shortcuts
@@ -127,7 +127,7 @@ cat > mcp-inspector-config.json << EOF
   "description": "MCP server for MonicaHQ CRM integration",
   "server": {
     "command": "java",
-    "args": ["-jar", "build/libs/monicahqmcp-0.1.0.jar", "--stdio"],
+    "args": ["-jar", "build/libs/monicahqmcp.jar", "--stdio"],
     "env": {
       "MONICA_API_URL": "\${MONICA_API_URL}",
       "MONICA_API_TOKEN": "\${MONICA_API_TOKEN}"
@@ -178,7 +178,7 @@ cat > claude-desktop-config-template.json << 'EOF'
       "command": "java",
       "args": [
         "-jar", 
-        "/absolute/path/to/monicahqmcp-0.1.0.jar", 
+        "/absolute/path/to/monicahqmcp.jar", 
         "--stdio"
       ],
       "env": {
@@ -267,7 +267,7 @@ Runs all validation phases:
 
 ### MCP Inspector (Interactive)
 ```bash
-mcp-inspector java -jar build/libs/monicahqmcp-0.1.0.jar --stdio
+mcp-inspector java -jar build/libs/monicahqmcp.jar --stdio
 ```
 Interactive web interface for testing MCP operations.
 

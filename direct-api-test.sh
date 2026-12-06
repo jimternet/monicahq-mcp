@@ -28,7 +28,7 @@ fi
 echo "✅ Monica instance is running"
 
 # Check JAR file
-if [ ! -f "build/libs/monicahqmcp-0.1.0.jar" ]; then
+if [ ! -f "build/libs/monicahqmcp.jar" ]; then
     echo "❌ MCP server JAR not found. Run: ./gradlew build"
     exit 1
 fi
@@ -36,11 +36,11 @@ echo "✅ MCP server JAR found"
 
 echo ""
 echo "🔧 Testing MCP server initialization..."
-echo '{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2024-11-05", "capabilities": {}, "clientInfo": {"name": "test-client", "version": "1.0.0"}}}' | java -jar build/libs/monicahqmcp-0.1.0.jar 2>/dev/null | grep -o '{"jsonrpc.*}' | head -1
+echo '{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2024-11-05", "capabilities": {}, "clientInfo": {"name": "test-client", "version": "1.0.0"}}}' | java -jar build/libs/monicahqmcp.jar 2>/dev/null | grep -o '{"jsonrpc.*}' | head -1
 
 echo ""  
 echo "🔧 Testing tools list..."
-echo '{"jsonrpc": "2.0", "id": 2, "method": "tools/list"}' | java -jar build/libs/monicahqmcp-0.1.0.jar 2>/dev/null | grep -o '{"jsonrpc.*}' | head -1
+echo '{"jsonrpc": "2.0", "id": 2, "method": "tools/list"}' | java -jar build/libs/monicahqmcp.jar 2>/dev/null | grep -o '{"jsonrpc.*}' | head -1
 
 echo ""
 echo "🚀 TESTING API GAP FIX OPERATIONS"
@@ -61,7 +61,7 @@ test_operation() {
     
     # Execute and capture JSON response
     local result
-    if result=$(echo "$request" | java -jar build/libs/monicahqmcp-0.1.0.jar 2>/dev/null | grep -o '{"jsonrpc.*}' | head -1); then
+    if result=$(echo "$request" | java -jar build/libs/monicahqmcp.jar 2>/dev/null | grep -o '{"jsonrpc.*}' | head -1); then
         if [ -n "$result" ]; then
             if echo "$result" | grep -q '"error"'; then
                 echo "   ❌ ERROR: $(echo "$result" | grep -o '"message":"[^"]*"' | cut -d'"' -f4)"

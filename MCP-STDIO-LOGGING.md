@@ -94,7 +94,7 @@ if (response != null) {
 ### Manual Test
 ```bash
 echo '{"jsonrpc":"2.0","method":"tools/list","id":1}' | \
-  java -jar build/libs/monicahqmcp-0.1.0.jar --stdio | \
+  java -jar build/libs/monicahqmcp.jar --stdio | \
   jq .  # Should parse cleanly - no extra output
 ```
 
@@ -103,7 +103,7 @@ Our `./test-mcp-complete.sh` includes STDOUT contamination checks:
 ```bash
 test_mcp_stdio_basic() {
     local response=$(echo '{"jsonrpc":"2.0","method":"tools/list","id":1}' | \
-        timeout 10s java -jar build/libs/monicahqmcp-0.1.0.jar --stdio 2>/dev/null | \
+        timeout 10s java -jar build/libs/monicahqmcp.jar --stdio 2>/dev/null | \
         head -1)
     
     # Must be valid JSON-RPC
@@ -145,7 +145,7 @@ log.debug("Debug info");  // Goes to STDERR via logback-stdio.xml
 ./test-mcp-complete.sh
 
 # Test Web Server mode (normal logging)
-java -jar build/libs/monicahqmcp-0.1.0.jar --web
+java -jar build/libs/monicahqmcp.jar --web
 curl http://localhost:8080/actuator/health
 ```
 
@@ -161,11 +161,11 @@ curl http://localhost:8080/actuator/health
 ```bash
 # Should output ONLY JSON
 echo '{"jsonrpc":"2.0","method":"tools/list","id":1}' | \
-  java -jar build/libs/monicahqmcp-0.1.0.jar --stdio
+  java -jar build/libs/monicahqmcp.jar --stdio
 
 # Redirect stderr to see what's being logged there
 echo '{"jsonrpc":"2.0","method":"tools/list","id":1}' | \
-  java -jar build/libs/monicahqmcp-0.1.0.jar --stdio 2>debug.log
+  java -jar build/libs/monicahqmcp.jar --stdio 2>debug.log
 ```
 
 ### 2. Common Fixes for STDOUT Contamination

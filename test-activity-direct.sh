@@ -22,7 +22,7 @@ echo "📡 Sending MCP requests to server..."
 echo ""
 
 # Run MCP server with input and capture ALL output
-java -jar build/libs/monicahqmcp-0.1.0.jar < /tmp/mcp_session.json > /tmp/mcp_output.json 2> /tmp/mcp_stderr.log &
+java -jar build/libs/monicahqmcp.jar < /tmp/mcp_session.json > /tmp/mcp_output.json 2> /tmp/mcp_stderr.log &
 
 MCP_PID=$!
 

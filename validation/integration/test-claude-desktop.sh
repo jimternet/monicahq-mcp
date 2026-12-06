@@ -148,7 +148,7 @@ else
       "command": "java",
       "args": [
         "-jar", 
-        "$(pwd)/build/libs/monicahqmcp-0.1.0.jar", 
+        "$(pwd)/build/libs/monicahqmcp.jar", 
         "--stdio"
       ],
       "env": {
@@ -168,15 +168,15 @@ echo "Phase 3: MCP Server Connectivity"
 echo "================================"
 
 test_jar_builds_successfully() {
-    if [ ! -f "build/libs/monicahqmcp-0.1.0.jar" ]; then
+    if [ ! -f "build/libs/monicahqmcp.jar" ]; then
         ./gradlew build --quiet >/dev/null 2>&1
     fi
-    [ -f "build/libs/monicahqmcp-0.1.0.jar" ]
+    [ -f "build/libs/monicahqmcp.jar" ]
 }
 
 test_stdio_mode_starts() {
     # Test that the server can start in STDIO mode
-    timeout 5s java -jar build/libs/monicahqmcp-0.1.0.jar --stdio </dev/null >/dev/null 2>&1
+    timeout 5s java -jar build/libs/monicahqmcp.jar --stdio </dev/null >/dev/null 2>&1
     # Note: This will timeout, which is expected behavior
     return 0
 }
@@ -190,7 +190,7 @@ test_mcp_protocol_response() {
     
     # Test basic MCP protocol communication
     local response=$(echo '{"jsonrpc":"2.0","method":"tools/list","id":1}' | \
-        timeout 10s java -jar build/libs/monicahqmcp-0.1.0.jar --stdio 2>/dev/null | \
+        timeout 10s java -jar build/libs/monicahqmcp.jar --stdio 2>/dev/null | \
         head -1)
     
     if [ -n "$response" ]; then
@@ -211,7 +211,7 @@ echo "====================================="
 test_json_rpc_format() {
     # Test that responses follow JSON-RPC 2.0 format expected by Claude Desktop
     local response=$(echo '{"jsonrpc":"2.0","method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"test","version":"1.0"}},"id":1}' | \
-        timeout 10s java -jar build/libs/monicahqmcp-0.1.0.jar --stdio 2>/dev/null | \
+        timeout 10s java -jar build/libs/monicahqmcp.jar --stdio 2>/dev/null | \
         head -1)
     
     if [ -n "$response" ]; then
@@ -224,7 +224,7 @@ test_json_rpc_format() {
 test_tool_discovery() {
     # Test that tools are properly discoverable
     local response=$(echo '{"jsonrpc":"2.0","method":"tools/list","id":1}' | \
-        timeout 10s java -jar build/libs/monicahqmcp-0.1.0.jar --stdio 2>/dev/null | \
+        timeout 10s java -jar build/libs/monicahqmcp.jar --stdio 2>/dev/null | \
         head -1)
     
     if [ -n "$response" ]; then
@@ -238,7 +238,7 @@ test_tool_discovery() {
 test_error_handling() {
     # Test error handling for invalid requests
     local response=$(echo '{"method":"invalid","id":1}' | \
-        timeout 10s java -jar build/libs/monicahqmcp-0.1.0.jar --stdio 2>/dev/null | \
+        timeout 10s java -jar build/libs/monicahqmcp.jar --stdio 2>/dev/null | \
         head -1)
     
     if [ -n "$response" ]; then
