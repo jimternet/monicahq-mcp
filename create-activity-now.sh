@@ -21,7 +21,7 @@ EOF
 echo "📡 Starting MCP server and sending requests..."
 
 # Start MCP server in background and pipe input
-java -jar build/libs/monicahqmcp-0.1.0.jar < /tmp/mcp_create_activity.input > /tmp/mcp_full_output.log 2>&1 &
+java -jar build/libs/monicahqmcp.jar < /tmp/mcp_create_activity.input > /tmp/mcp_full_output.log 2>&1 &
 MCP_PID=$!
 
 # Wait for processing

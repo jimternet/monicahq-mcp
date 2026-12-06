@@ -43,10 +43,10 @@ export MONICA_API_TOKEN=your-oauth2-bearer-token
 ./gradlew build
 
 # 3a. Run STDIO mode (for Claude Desktop)
-java -jar build/libs/monicahqmcp-0.1.0.jar --stdio
+java -jar build/libs/monicahqmcp.jar --stdio
 
 # 3b. OR run Web Server mode (for HTTP/WebSocket access)
-java -jar build/libs/monicahqmcp-0.1.0.jar --web
+java -jar build/libs/monicahqmcp.jar --web
 ```
 
 ### Option B: Docker (Recommended for Production)
@@ -77,7 +77,7 @@ Choose JAR or Docker configuration:
     "monicahq": {
       "command": "/usr/bin/java",
       "args": [
-        "-jar", "/absolute/path/to/monicahqmcp-0.1.0.jar", 
+        "-jar", "/absolute/path/to/monicahqmcp.jar", 
         "--stdio"
       ],
       "env": {
@@ -212,12 +212,12 @@ The MonicaHQ MCP Server is built as a flexible Spring Boot 3.x application suppo
 # STDIO Mode (for Claude Desktop)
 export MONICA_API_URL=https://your-monica.com/api
 export MONICA_API_TOKEN=your-token
-java -jar build/libs/monicahqmcp-0.1.0.jar --stdio
+java -jar build/libs/monicahqmcp.jar --stdio
 
 # Web Server Mode (for HTTP/WebSocket access)
 export MONICA_API_URL=https://your-monica.com/api
 export MONICA_API_TOKEN=your-token
-java -jar build/libs/monicahqmcp-0.1.0.jar --web
+java -jar build/libs/monicahqmcp.jar --web
 ```
 
 **Testing & Development:**
@@ -470,7 +470,7 @@ For complete technical details on API limitations and workarounds, see [docs/API
    ls -la ~/Library/Application\ Support/Claude/claude_desktop_config.json
    
    # Test STDIO mode manually
-   echo '{"jsonrpc":"2.0","method":"tools/list","id":1}' | java -jar monicahqmcp-0.1.0.jar --stdio
+   echo '{"jsonrpc":"2.0","method":"tools/list","id":1}' | java -jar monicahqmcp.jar --stdio
    
    # Validate JSON configuration
    jq . ~/.../claude_desktop_config.json
@@ -496,7 +496,7 @@ For complete technical details on API limitations and workarounds, see [docs/API
 export MCP_DEBUG=true
 
 # Spring Boot JAR with MCP debug
-MCP_DEBUG=true java -jar monicahqmcp-0.1.0.jar --stdio
+MCP_DEBUG=true java -jar monicahqmcp.jar --stdio
 
 # Docker with MCP debug
 docker run -e MCP_DEBUG=true -e MONICA_API_URL -e MONICA_API_TOKEN monicahq-mcp
@@ -506,7 +506,7 @@ docker run -e MCP_DEBUG=true -e MONICA_API_URL -e MONICA_API_TOKEN monicahq-mcp
   "mcpServers": {
     "monicahq": {
       "command": "/usr/bin/java",
-      "args": ["-jar", "/path/to/monicahqmcp-0.1.0.jar", "--stdio"],
+      "args": ["-jar", "/path/to/monicahqmcp.jar", "--stdio"],
       "env": {
         "MONICA_API_URL": "https://your-instance.com/api",
         "MONICA_API_TOKEN": "your-token",
@@ -520,7 +520,7 @@ docker run -e MCP_DEBUG=true -e MONICA_API_URL -e MONICA_API_TOKEN monicahq-mcp
 **Enable General Application Logging:**
 ```bash
 # Spring Boot JAR with full debug
-LOG_LEVEL=DEBUG LOG_LEVEL_MCP=TRACE java -jar monicahqmcp-0.1.0.jar --stdio
+LOG_LEVEL=DEBUG LOG_LEVEL_MCP=TRACE java -jar monicahqmcp.jar --stdio
 
 # Docker with full debug
 docker run -e LOG_LEVEL=DEBUG -e LOG_LEVEL_MCP=TRACE -e MONICA_API_URL -e MONICA_API_TOKEN monicahq-mcp
@@ -552,7 +552,7 @@ For detailed testing and debugging:
 npm install -g @anthropic/mcp-inspector
 
 # Test with JAR
-mcp-inspector java -jar build/libs/monicahqmcp-0.1.0.jar --stdio
+mcp-inspector java -jar build/libs/monicahqmcp.jar --stdio
 
 # Test with Docker
 mcp-inspector docker run --rm -i -e MONICA_API_URL -e MONICA_API_TOKEN monicahq-mcp

@@ -161,7 +161,7 @@ public class McpMessageHandler {
         // Build server info
         Map<String, Object> serverInfo = Map.of(
             "name", "monicahq-mcp-server",
-            "version", "0.1.0"
+            "version", com.monicahq.mcp.config.ServerVersion.get()
         );
         
         // Build capabilities with enhanced debug support

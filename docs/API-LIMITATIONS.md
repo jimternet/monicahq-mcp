@@ -242,7 +242,7 @@ Enable debug mode for detailed logging:
 
 ```bash
 export MCP_DEBUG=true
-java -jar monicahqmcp-0.1.0.jar --stdio
+java -jar monicahqmcp.jar --stdio
 ```
 
 Debug logs will show:

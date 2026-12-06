@@ -33,7 +33,7 @@ log_error() {
 # Function to send MCP message via STDIO and capture response
 send_mcp_message() {
     local message="$1"
-    echo "$message" | MONICA_API_URL="http://localhost:8081/api" MONICA_API_TOKEN="$MONICA_API_TOKEN" java -jar build/libs/monicahqmcp-0.1.0.jar
+    echo "$message" | MONICA_API_URL="http://localhost:8081/api" MONICA_API_TOKEN="$MONICA_API_TOKEN" java -jar build/libs/monicahqmcp.jar
 }
 
 echo "🧪 MonicaHQ MCP Server - Contact CRUD Validation (STDIO Mode)"

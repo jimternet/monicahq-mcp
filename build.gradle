@@ -1,3 +1,18 @@
+// Security pins for the build-plugin classpath (pulled in by the Spring Boot
+// Gradle plugin; never packaged into the application jar).
+buildscript {
+	configurations.classpath {
+		resolutionStrategy.eachDependency { details ->
+			if (details.requested.group == 'org.apache.httpcomponents.client5' && details.requested.name == 'httpclient5') {
+				details.useVersion '5.6.5'
+			}
+			if (details.requested.group == 'org.apache.httpcomponents.core5') {
+				details.useVersion '5.4.4'
+			}
+		}
+	}
+}
+
 plugins {
 	id 'java'
 	id 'org.springframework.boot' version '4.0.10'
@@ -5,7 +20,7 @@ plugins {
 }
 
 group = 'com.monicahq'
-version = '0.1.0'
+version = '1.1.1'
 description = 'MCP server for MonicaHQ CRM integration'
 
 java {
@@ -22,8 +37,13 @@ repositories {
 // Netty, Logback, Commons Lang and AssertJ used to be pinned here; they are now
 // left to the Spring Boot BOM so that a Boot upgrade picks up their security fixes.
 ext {
-	// Rhino (transitive, test scope via the OpenAPI tooling) - fixes DoS in toFixed()
+	// All three are transitive, test scope only, via the OpenAPI tooling.
+	// Rhino - fixes DoS in toFixed()
 	set('rhinoVersion', '1.7.14.1')
+	// Guava - fixes uncontrolled memory allocation on deserialization
+	set('guavaVersion', '33.8.0-jre')
+	// Commons Configuration - fixes StackOverflowError on cyclic YAML
+	set('commonsConfiguration2Version', '2.15.1')
 }
 
 // Specify main class for Spring Boot
@@ -31,9 +51,17 @@ springBoot {
 	mainClass = 'com.monicahq.mcp.MonicaHqMcpApplication'
 }
 
+// Keep the jar name free of the version so scripts and client configs
+// do not need editing on every release.
+tasks.named('bootJar') {
+	archiveFileName = 'monicahqmcp.jar'
+}
+
 dependencyManagement {
 	dependencies {
 		dependency "org.mozilla:rhino:${rhinoVersion}"
+		dependency "com.google.guava:guava:${guavaVersion}"
+		dependency "org.apache.commons:commons-configuration2:${commonsConfiguration2Version}"
 	}
 }
 

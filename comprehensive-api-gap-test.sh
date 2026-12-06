@@ -26,7 +26,7 @@ fi
 echo "✅ Monica instance is running"
 
 # Check if MCP server JAR exists
-if [ ! -f "build/libs/monicahqmcp-0.1.0.jar" ]; then
+if [ ! -f "build/libs/monicahqmcp.jar" ]; then
     echo "❌ MCP server JAR not found. Run: ./gradlew build"
     exit 1
 fi
@@ -56,7 +56,7 @@ test_mcp_operation() {
     # Run test
     local result
     local exit_code
-    if result=$(echo "$request" | java -jar build/libs/monicahqmcp-0.1.0.jar 2>&1); then
+    if result=$(echo "$request" | java -jar build/libs/monicahqmcp.jar 2>&1); then
         exit_code=0
     else
         exit_code=$?

@@ -250,7 +250,7 @@ If Claude Desktop integration fails:
 1. **Validate configuration file** with `jq . claude_desktop_config.json`
 2. **Check JAR file path** is absolute and exists
 3. **Verify environment variables** are properly set
-4. **Test STDIO mode manually**: `java -jar build/libs/monicahqmcp-0.1.0.jar --stdio`
+4. **Test STDIO mode manually**: `java -jar build/libs/monicahqmcp.jar --stdio`
 5. **Restart Claude Desktop** after configuration changes
 
 ## Continuous Integration
@@ -748,7 +748,7 @@ For interactive testing:
 npm install -g @anthropic/mcp-inspector
 
 # Test with JAR
-mcp-inspector java -jar build/libs/monicahqmcp-0.1.0.jar --stdio
+mcp-inspector java -jar build/libs/monicahqmcp.jar --stdio
 
 # Test with Docker
 mcp-inspector docker run --rm -i -e MONICA_API_URL -e MONICA_API_TOKEN monicahq-mcp

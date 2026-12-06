@@ -24,4 +24,4 @@ echo '  echo {"jsonrpc":"2.0","method":"tools/list","id":1} | ./run-mcp-server.s
 echo ""
 
 # Run the server
-java -jar build/libs/monicahqmcp-0.1.0.jar --stdio
+java -jar build/libs/monicahqmcp.jar --stdio

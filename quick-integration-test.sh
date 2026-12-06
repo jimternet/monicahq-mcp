@@ -29,7 +29,7 @@ EOF
 
 # Run MCP server with input and kill after a few seconds
 (
-    cat /tmp/mcp_test_init.json | java -jar build/libs/monicahqmcp-0.1.0.jar &
+    cat /tmp/mcp_test_init.json | java -jar build/libs/monicahqmcp.jar &
     MCP_PID=$!
     sleep 5
     kill $MCP_PID 2>/dev/null || true
@@ -53,7 +53,7 @@ cat > /tmp/mcp_test_tools.json << 'EOF'
 EOF
 
 (
-    cat /tmp/mcp_test_tools.json | java -jar build/libs/monicahqmcp-0.1.0.jar &
+    cat /tmp/mcp_test_tools.json | java -jar build/libs/monicahqmcp.jar &
     MCP_PID=$!
     sleep 5
     kill $MCP_PID 2>/dev/null || true

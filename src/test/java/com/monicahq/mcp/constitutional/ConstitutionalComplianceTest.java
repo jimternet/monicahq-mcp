@@ -80,7 +80,7 @@ public class ConstitutionalComplianceTest {
 
             // This test is a documentation of the requirement.
             // Actual validation is done via manual testing:
-            // java -jar build/libs/monicahqmcp-0.1.0.jar 2>/dev/null | head -1
+            // java -jar build/libs/monicahqmcp.jar 2>/dev/null | head -1
             // Expected result: No output (STDOUT is clean)
 
             assertTrue(true, "Logback configuration must route all logs to STDERR");

@@ -44,7 +44,7 @@ if ! curl -s -X POST \
     -d '{"jsonrpc":"2.0","method":"tools/list","id":1}' \
     http://localhost:8080/mcp > /dev/null 2>&1; then
     log_error "MCP server not reachable at localhost:8080"
-    log_error "Please ensure MCP server is running with: java -jar build/libs/monicahqmcp-0.1.0.jar"
+    log_error "Please ensure MCP server is running with: java -jar build/libs/monicahqmcp.jar"
     exit 1
 fi
 

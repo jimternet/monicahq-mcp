@@ -65,7 +65,7 @@ main() {
     
     # Test 3: JAR File Availability for Testing
     test_jar_file_available() {
-        if [[ -f "build/libs/monicahqmcp-0.1.0.jar" ]]; then
+        if [[ -f "build/libs/monicahqmcp.jar" ]]; then
             return 0
         else
             log_info "Building JAR file for MCP Inspector testing..."
@@ -87,13 +87,13 @@ main() {
         cat > /tmp/test_mcp_inspector_jar.sh << 'EOF'
 #!/bin/bash
 # Simulate MCP Inspector with JAR
-# This would normally be: mcp-inspector java -jar build/libs/monicahqmcp-0.1.0.jar --stdio
+# This would normally be: mcp-inspector java -jar build/libs/monicahqmcp.jar --stdio
 
 # Test that the command structure is correct
-if [[ -f "build/libs/monicahqmcp-0.1.0.jar" ]]; then
+if [[ -f "build/libs/monicahqmcp.jar" ]]; then
     # Verify JAR is executable
-    if timeout 5s java -jar build/libs/monicahqmcp-0.1.0.jar --help >/dev/null 2>&1 || \
-       timeout 5s java -jar build/libs/monicahqmcp-0.1.0.jar --stdio </dev/null >/dev/null 2>&1; then
+    if timeout 5s java -jar build/libs/monicahqmcp.jar --help >/dev/null 2>&1 || \
+       timeout 5s java -jar build/libs/monicahqmcp.jar --stdio </dev/null >/dev/null 2>&1; then
         echo "MCP Inspector JAR integration ready"
         exit 0
     fi
@@ -156,7 +156,7 @@ EOF
     # Test 7: Interactive Testing Command Generation
     test_interactive_command_generation() {
         # Test that we can generate proper MCP Inspector commands
-        local jar_command="mcp-inspector java -jar build/libs/monicahqmcp-0.1.0.jar --stdio"
+        local jar_command="mcp-inspector java -jar build/libs/monicahqmcp.jar --stdio"
         local docker_command="mcp-inspector docker run --rm -i -e MONICA_API_URL -e MONICA_API_TOKEN monicahq-mcp"
         
         # Commands should be well-formed
@@ -185,7 +185,7 @@ EOF
         
         # Test basic JSON-RPC communication
         local response=$(echo '{"jsonrpc":"2.0","method":"tools/list","id":1}' | \
-            timeout 10s java -jar build/libs/monicahqmcp-0.1.0.jar --stdio 2>/dev/null | \
+            timeout 10s java -jar build/libs/monicahqmcp.jar --stdio 2>/dev/null | \
             head -1)
         
         if [[ -n "$response" ]] && echo "$response" | jq -e '.jsonrpc == "2.0" and .id == 1' >/dev/null 2>&1; then
@@ -206,7 +206,7 @@ EOF
         fi
         
         local response=$(echo '{"jsonrpc":"2.0","method":"tools/list","id":1}' | \
-            timeout 10s java -jar build/libs/monicahqmcp-0.1.0.jar --stdio 2>/dev/null | \
+            timeout 10s java -jar build/libs/monicahqmcp.jar --stdio 2>/dev/null | \
             head -1)
         
         if [[ -n "$response" ]]; then
@@ -256,7 +256,7 @@ EOF
         echo ""
         log_info "Usage examples:"
         if command -v mcp-inspector >/dev/null 2>&1; then
-            echo "  JAR mode:    mcp-inspector java -jar build/libs/monicahqmcp-0.1.0.jar --stdio"
+            echo "  JAR mode:    mcp-inspector java -jar build/libs/monicahqmcp.jar --stdio"
             echo "  Docker mode: mcp-inspector docker run --rm -i -e MONICA_API_URL -e MONICA_API_TOKEN monicahq-mcp"
         else
             echo "  Install first: npm install -g @anthropic/mcp-inspector"
