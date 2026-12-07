@@ -89,7 +89,7 @@ dependencies {
 
 	// OpenAPI Validation
 	testImplementation 'org.openapitools.openapidiff:openapi-diff-core:2.1.7'
-	testImplementation 'io.swagger.parser.v3:swagger-parser:2.1.39'
+	testImplementation 'io.swagger.parser.v3:swagger-parser:2.1.49'
 	
 	// Annotation Processors
 	annotationProcessor 'org.mapstruct:mapstruct-processor:1.6.3'
